@@ -1,0 +1,118 @@
+export const INITIAL_PAYOUTS_KPI = {
+   availableBalance: {
+      label: "AVAILABLE BALANCE",
+      value: "₹86,400",
+      subtext: "next payout Mon 30 Nov",
+   },
+   paidThisMonth: {
+      label: "PAID THIS MONTH",
+      value: "₹3.96L",
+      subtext: "4 payouts",
+   },
+   heldForStays: {
+      label: "HELD FOR STAYS",
+      value: "₹21,300",
+      subtext: "released after check-in",
+   },
+   commissionRate: {
+      label: "COMMISSION RATE",
+      value: "9%",
+      subtext: "plus GST",
+   },
+};
+
+export const INITIAL_BANK_ACCOUNT = {
+   accountHolder: "Sri Aurobindo Heritage Stay",
+   bankName: "HDFC Bank",
+   accountEnding: "4417",
+   ifsc: "HDFC0001482",
+   payoutCycle: "Weekly every Monday",
+};
+
+export const INITIAL_PAYOUT_HISTORY = [
+   {
+      id: "pay-23-29-nov",
+      period: "23–29 Nov",
+      statementPeriodLabel: "23 to 29 Nov",
+      bookings: 31,
+      gross: "₹1,12,400",
+      net: "₹1,00,463",
+      paidOn: "30 Nov",
+      status: "Scheduled",
+      statement: {
+         grossRoomRevenue: "₹1,12,400",
+         platformCommission: "−₹10,116",
+         gstOnCommission: "−₹1,821",
+         adjustments: "₹0",
+         netPayout: "₹1,00,463",
+      },
+   },
+   {
+      id: "pay-16-22-nov",
+      period: "16–22 Nov",
+      statementPeriodLabel: "16 to 22 Nov",
+      bookings: 28,
+      gross: "₹98,200",
+      net: "₹87,780",
+      paidOn: "23 Nov",
+      status: "Paid",
+      statement: {
+         grossRoomRevenue: "₹98,200",
+         platformCommission: "−₹8,838",
+         gstOnCommission: "−₹1,582",
+         adjustments: "₹0",
+         netPayout: "₹87,780",
+      },
+   },
+   {
+      id: "pay-9-15-nov",
+      period: "9–15 Nov",
+      statementPeriodLabel: "9 to 15 Nov",
+      bookings: 26,
+      gross: "₹91,600",
+      net: "₹81,880",
+      paidOn: "16 Nov",
+      status: "Paid",
+      statement: {
+         grossRoomRevenue: "₹91,600",
+         platformCommission: "−₹8,244",
+         gstOnCommission: "−₹1,476",
+         adjustments: "₹0",
+         netPayout: "₹81,880",
+      },
+   },
+   {
+      id: "pay-2-8-nov",
+      period: "2–8 Nov",
+      statementPeriodLabel: "2 to 8 Nov",
+      bookings: 24,
+      gross: "₹88,800",
+      net: "₹79,370",
+      paidOn: "9 Nov",
+      status: "Paid",
+      statement: {
+         grossRoomRevenue: "₹88,800",
+         platformCommission: "−₹7,992",
+         gstOnCommission: "−₹1,438",
+         adjustments: "₹0",
+         netPayout: "₹79,370",
+      },
+   },
+   {
+      id: "pay-26-oct-1-nov",
+      period: "26 Oct–1 Nov",
+      statementPeriodLabel: "26 Oct to 1 Nov",
+      bookings: 22,
+      gross: "₹80,400",
+      net: "₹71,870",
+      paidOn: "2 Nov",
+      status: "Paid",
+      statement: {
+         grossRoomRevenue: "₹80,400",
+         platformCommission: "−₹7,236",
+         gstOnCommission: "−₹1,294",
+         adjustments: "₹0",
+         netPayout: "₹71,870",
+      },
+   },
+];
