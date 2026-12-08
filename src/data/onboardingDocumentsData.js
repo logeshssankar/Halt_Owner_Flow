@@ -1,0 +1,98 @@
+export const INITIAL_DOCUMENT_CHECKLIST = [
+   {
+      id: "gst-doc",
+      title: "Business registration or GST",
+      subtitle: "PDF or photo, under 10 MB",
+      status: "Uploaded",
+      tone: "emerald",
+      actionLabel: "Replace",
+      fileName: "gst-certificate-arunachala.pdf",
+   },
+   {
+      id: "owner-id",
+      title: "Owner ID proof",
+      subtitle: "Aadhaar or PAN, front and back",
+      status: "Uploaded",
+      tone: "emerald",
+      actionLabel: "Replace",
+      fileName: "rahul-menon-id-proof.pdf",
+   },
+   {
+      id: "trade-licence",
+      title: "Property or trade licence",
+      subtitle: "Issued by the local body",
+      status: "Uploaded",
+      tone: "emerald",
+      actionLabel: "Replace",
+      fileName: "trade-licence-2028.pdf",
+   },
+   {
+      id: "fire-safety",
+      title: "Fire safety certificate",
+      subtitle: "Valid certificate with expiry date",
+      status: "Required",
+      tone: "amber",
+      actionLabel: "Upload",
+      fileName: null,
+   },
+   {
+      id: "bank-proof",
+      title: "Bank account proof",
+      subtitle: "Cancelled cheque or passbook page. Name must match the owner",
+      status: "Uploaded",
+      tone: "emerald",
+      actionLabel: "Replace",
+      fileName: "hdfc-cancelled-cheque.pdf",
+   },
+];
+
+export const INITIAL_PROPERTY_PHOTOS = {
+   title: "Property photos",
+   subtitle: "At least 5: front, lobby, 2 rooms, bathroom",
+   count: 3,
+   requiredCount: 5,
+   files: ["front-facade.jpg", "lobby-desk.jpg", "deluxe-room.jpg"],
+};
+
+export const INITIAL_REVIEW_STATUS_ITEMS = [
+   {
+      id: "rev-gst",
+      title: "Business registration or GST",
+      meta: "Verified by Halt on 2 Dec",
+      status: "Verified",
+      tone: "emerald",
+      actionLabel: null,
+   },
+   {
+      id: "rev-id",
+      title: "Owner ID proof",
+      meta: "Verified by Halt on 2 Dec",
+      status: "Verified",
+      tone: "emerald",
+      actionLabel: null,
+   },
+   {
+      id: "rev-licence",
+      title: "Property or trade licence",
+      meta: "The admin team is reading it now",
+      status: "Under review",
+      tone: "blue",
+      actionLabel: null,
+   },
+   {
+      id: "rev-fire",
+      title: "Fire safety certificate",
+      meta: "The expiry date is not readable. Upload a clearer photo",
+      status: "Needs changes",
+      tone: "amber",
+      actionLabel: "Upload again",
+   },
+   {
+      id: "rev-bank",
+      title: "Bank account proof",
+      meta: "Waiting in the queue",
+      status: "Under review",
+      tone: "blue",
+      actionLabel: null,
+   },
+];

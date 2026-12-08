@@ -165,3 +165,93 @@ export function inviteStaffMember({ propertyId, payload }) {
       body: JSON.stringify({ propertyId, ...payload }),
    });
 }
+
+
+
+export function fetchOwnerSettings({ propertyId, signal }) {
+   const qs = buildQuery({ propertyId });
+   return request(`/owner/settings${qs}`, { signal });
+}
+
+export function updateOwnerSettings({ propertyId, payload }) {
+   return request("/owner/settings", {
+      method: "PUT",
+      body: JSON.stringify({ propertyId, ...payload }),
+   });
+}
+
+
+
+export function isAuthBackendConfigured() {
+   return Boolean(API_BASE);
+}
+
+async function authRequest(path, options = {}) {
+   if (!API_BASE) {
+      throw new Error("Backend API URL is not configured.");
+   }
+
+   const res = await fetch(`${API_BASE}${path}`, {
+      headers: {
+         "Content-Type": "application/json",
+         ...(options.headers || {}),
+      },
+      ...options,
+   });
+
+   if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(text || `Authentication failed (${res.status})`);
+   }
+
+   return res.status === 204 ? null : res.json();
+}
+
+export function loginUser(payload) {
+   return authRequest("/auth/login", {
+      method: "POST",
+      body: JSON.stringify(payload),
+   });
+}
+
+export function requestPasswordReset(payload) {
+   return authRequest("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify(payload),
+   });
+}
+
+
+
+export function registerOwnerAccount(payload) {
+   return request("/owner/onboarding/account", {
+      method: "POST",
+      body: JSON.stringify(payload),
+   });
+}
+
+export function submitOnboardingDocuments(payload) {
+   return request("/owner/onboarding/documents", {
+      method: "POST",
+      body: JSON.stringify(payload),
+   });
+}
+
+export function fetchVerificationStatus({ propertyId, signal }) {
+   const qs = buildQuery({ propertyId });
+   return request(`/owner/onboarding/review-status${qs}`, { signal });
+}
+
+export function reuploadVerificationDocument({ propertyId, documentId, fileName }) {
+   return request(`/owner/onboarding/documents/${encodeURIComponent(documentId)}/reupload`, {
+      method: "POST",
+      body: JSON.stringify({ propertyId, fileName }),
+   });
+}
+
+export function submitSupportTicket(payload) {
+   return request("/owner/support", {
+      method: "POST",
+      body: JSON.stringify(payload),
+   });
+}

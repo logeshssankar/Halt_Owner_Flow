@@ -5,6 +5,7 @@ export const OWNER_NAV_ITEMS = [
    { id: "channels", label: "Channels" },
    { id: "payouts", label: "Payouts" },
    { id: "rooms-and-staff", label: "Rooms and staff" },
+   { id: "settings", label: "Settings" },
 ];
 
 export const INITIAL_OWNER_DASHBOARD = {
