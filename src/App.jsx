@@ -12,6 +12,7 @@ import Dashboard from "./layout/Dashboard";
 import CalendarAndRatesView from "./layout/CalendarAndRatesView";
 import BookingsView from "./layout/BookingsView";
 import ChannelsView from "./layout/ChannelsView";
+import RequestsView from "./layout/RequestsView";
 import PayoutsView from "./layout/PayoutsView";
 import RoomsAndStaffView from "./layout/RoomsAndStaffView";
 import SettingsView from "./layout/SettingsView";
@@ -112,6 +113,14 @@ export default function App() {
          document.documentElement.classList.remove("overflow-hidden");
       };
    }, [open]);
+
+   // Logout handler
+   const handleLogout = () => {
+   setSession(null);
+   setAuthPage("login");
+   setSearch("");
+   setOpen(false);
+};
 
    // ===================================
    // AUTHENTICATION PAGES
@@ -224,6 +233,7 @@ export default function App() {
             onSelectNav={setActiveNav}
             appSubtitle="Owner app"
             navItems={OWNER_NAV_ITEMS}
+            onLogout={handleLogout}
             user={INITIAL_OWNER_DASHBOARD.owner}
          />
 
@@ -255,6 +265,13 @@ export default function App() {
 
                {activeNav === "bookings" && (
                   <BookingsView
+                     currentProperty={currentProperty}
+                     search={search}
+                  />
+               )}
+
+               {activeNav === "requests" && (
+                  <RequestsView
                      currentProperty={currentProperty}
                      search={search}
                   />
@@ -301,6 +318,7 @@ export default function App() {
                {activeNav !== "dashboard" &&
                   activeNav !== "calendar-and-rates" &&
                   activeNav !== "bookings" &&
+                  activeNav !== "requests" &&
                   activeNav !== "channels" &&
                   activeNav !== "payouts" &&
                   activeNav !== "rooms-and-staff" &&

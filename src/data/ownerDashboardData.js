@@ -2,14 +2,16 @@ export const OWNER_NAV_ITEMS = [
    { id: "dashboard", label: "Dashboard" },
    { id: "calendar-and-rates", label: "Calendar and rates" },
    { id: "bookings", label: "Bookings" },
+   { id: "requests", label: "Requests" },
    { id: "channels", label: "Channels" },
    { id: "payouts", label: "Payouts" },
    { id: "rooms-and-staff", label: "Rooms and staff" },
    { id: "settings", label: "Settings" },
 ];
 
+const localDate = new Date();
 export const INITIAL_OWNER_DASHBOARD = {
-   greeting: "Good morning, Hotel Sea Breeze",
+   greeting: localDate.getHours() < 12 ? "Good morning" : "Good afternoon",
    subtitle: "Performance for November 2026",
    clockLabel: "Thu 26 Nov 2026 · 15:14",
    isSampleData: true,

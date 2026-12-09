@@ -12,6 +12,11 @@ export default function Dashboard({
    search = "",
    onNavigate,
    onDownloadReport,
+   user = {
+      initials: "RM",
+      name: "Rahul Menon",
+      role: "Owner",
+   },
 }) {
    const [selectedDay, setSelectedDay] = useState(null);
    const [statusMessage, setStatusMessage] = useState(null);
@@ -66,7 +71,7 @@ export default function Dashboard({
          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
                <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                  {data.greeting}
+                  {data.greeting},{user.name.split(" ")[0]}!
                </h1>
                <p className="mt-0.5 text-xs text-slate-500 sm:text-[13px]">
                   {data.subtitle}

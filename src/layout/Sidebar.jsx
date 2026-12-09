@@ -12,6 +12,7 @@ export default function Sidebar({
    activeNav,
    onSelectNav,
    setActiveNav,
+   onLogout,
    appSubtitle = "Owner app",
    navItems = OWNER_NAV_ITEMS,
    user = {
@@ -244,23 +245,49 @@ export default function Sidebar({
             </nav>
 
             <div className="p-3.5">
-               <div className="flex items-center gap-2.5 rounded-xl bg-[#142a54] px-3 py-2.5">
-                  <span
-                     aria-hidden="true"
-                     className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f48a20] text-xs font-bold text-[#081c42]"
-                  >
-                     {user.initials}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                     <div className="truncate text-xs font-semibold leading-tight text-white">
-                        {user.name}
-                     </div>
-                     <div className="mt-0.5 truncate text-[11px] leading-tight text-[#9cb0d1]">
-                        {user.role}
-                     </div>
-                  </div>
-               </div>
-            </div>
+   <div className="flex items-center gap-2.5 rounded-xl bg-[#142a54] px-3 py-2.5">
+      <span
+         aria-hidden="true"
+         className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#f48a20] text-xs font-bold text-[#081c42]"
+      >
+         {user.initials}
+      </span>
+
+      <div className="min-w-0 flex-1">
+         <div className="truncate text-xs font-semibold leading-tight text-white">
+            {user.name}
+         </div>
+         <div className="mt-0.5 truncate text-[11px] leading-tight text-[#9cb0d1]">
+            {user.role}
+         </div>
+      </div>
+
+      {onLogout && (
+         <button
+            type="button"
+            onClick={onLogout}
+            title="Log out"
+            aria-label="Log out"
+            className="inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-[#9cb0d1] transition-colors hover:bg-[#1d3970] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#f48a20]"
+         >
+            <svg
+               className="size-4"
+               viewBox="0 0 24 24"
+               fill="none"
+               stroke="currentColor"
+               strokeWidth="1.8"
+               strokeLinecap="round"
+               strokeLinejoin="round"
+               aria-hidden="true"
+            >
+               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+               <polyline points="16 17 21 12 16 7" />
+               <line x1="21" x2="9" y1="12" y2="12" />
+            </svg>
+         </button>
+      )}
+   </div>
+</div>
          </aside>
 
          <div
